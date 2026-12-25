@@ -4,7 +4,9 @@
 
 Three ways to play a video in a SwiftUI app: from a file, from a stream and from YouTube. Each one is a tab with its own short source file.
 
-<!-- shots -->
+| From a file | From a stream | From YouTube |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/file.png" width="220" alt="From a file"> | <img src="docs/screenshots/stream.png" width="220" alt="From a stream"> | <img src="docs/screenshots/youtube.png" width="220" alt="From YouTube"> |
 
 ## Lessons
 
