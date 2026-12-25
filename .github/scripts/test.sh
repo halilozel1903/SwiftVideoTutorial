@@ -31,4 +31,8 @@ command -v xcodegen > /dev/null || brew install --quiet xcodegen
 (cd .github/ui-tests && xcodegen generate --quiet)
 TEST_RUNNER_SCREENSHOTS="$PWD/screenshots" xcodebuild test \
   -project .github/ui-tests/UITests.xcodeproj -scheme UITests -destination "id=$DEVICE" \
-  -derivedDataPath build/ui-tests CODE_SIGNING_ALLOWED=NO -quiet
+  -derivedDataPath build/ui-tests CODE_SIGNING_ALLOWED=NO -quiet || {
+  # -quiet hides the reasons, so read them from the result bundle.
+  xcrun xcresulttool get test-results summary --path build/ui-tests/Logs/Test/*.xcresult | grep failureText
+  exit 1
+}

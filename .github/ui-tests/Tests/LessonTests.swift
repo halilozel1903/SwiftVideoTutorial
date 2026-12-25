@@ -20,7 +20,11 @@ final class LessonTests: AppTestCase {
         app.tabBars.buttons["YouTube"].tap()
         waitFor(app.staticTexts["Video from YouTube"])
         waitFor(app.webViews.firstMatch)
-        waitFor(app.webViews.links.containing(NSPredicate(format: "label CONTAINS 'Big Buck Bunny'")).firstMatch, timeout: 40)
+        let title = app.webViews.links.containing(NSPredicate(format: "label CONTAINS 'Big Buck Bunny'")).firstMatch
+        if !title.waitForExistence(timeout: 90) {
+            let shown = app.webViews.descendants(matching: .any).allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
+            XCTFail("The player shows: \(shown.joined(separator: " | "))")
+        }
         sleep(3)
         try screenshot("youtube")
     }
