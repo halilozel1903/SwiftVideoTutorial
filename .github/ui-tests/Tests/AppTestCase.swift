@@ -1,13 +1,14 @@
 import XCTest
 
-/// Launches the installed app before each test and saves screenshots for the README.
+/// Launches the installed app before the first test and saves screenshots for the README.
 @MainActor
 class AppTestCase: XCTestCase {
     let app = XCUIApplication(bundleIdentifier: "com.atlas.PlayingVideo")
 
     override func setUp() async throws {
         continueAfterFailure = false
-        app.launch()
+        // Launching again would first end the app, which fails on CI while it still streams a video.
+        if app.state != .runningForeground { app.launch() }
     }
 
     func screenshot(_ name: String) throws {

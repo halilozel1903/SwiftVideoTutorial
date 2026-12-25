@@ -2,6 +2,7 @@ import XCTest
 
 final class LessonTests: AppTestCase {
     func testFile() throws {
+        app.tabBars.buttons["File"].tap()
         waitFor(app.staticTexts["Video from a file"])
         play()
         sleep(3)
