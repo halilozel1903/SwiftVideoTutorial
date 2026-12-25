@@ -23,11 +23,16 @@ final class LessonTests: AppTestCase {
         waitFor(app.webViews.firstMatch)
         let title = app.webViews.links.containing(NSPredicate(format: "label CONTAINS 'Big Buck Bunny'")).firstMatch
         if !title.waitForExistence(timeout: 90) {
-            let shown = app.webViews.descendants(matching: .any).allElementsBoundByIndex.map(\.label).filter { !$0.isEmpty }
+            // A snapshot stays the same while the page changes.
+            let shown = labels(in: try app.webViews.firstMatch.snapshot())
             XCTFail("The player shows: \(shown.joined(separator: " | "))")
         }
         sleep(3)
         try screenshot("youtube")
+    }
+
+    private func labels(in element: any XCUIElementSnapshot) -> [String] {
+        (element.label.isEmpty ? [] : [element.label]) + element.children.flatMap(labels)
     }
 
     /// Taps the play button of the system controls.
